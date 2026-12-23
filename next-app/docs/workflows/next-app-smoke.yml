@@ -1,0 +1,27 @@
+name: Next app smoke (Option B Phase 1)
+on:
+  pull_request:
+    paths: ['next-app/**', '.github/workflows/next-app-smoke.yml']
+  push:
+    branches: ['feat/option-b-phase1-skeleton']
+    paths: ['next-app/**', '.github/workflows/next-app-smoke.yml']
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: next-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: next-app/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - name: Start and smoke test screens
+        run: |
+          npm start -- --port 3000 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/api/health && break || sleep 2; done
+          SMOKE_BASE_URL=http://localhost:3000 npm run smoke

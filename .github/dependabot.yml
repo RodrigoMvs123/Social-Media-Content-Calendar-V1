@@ -1,0 +1,20 @@
+# Autopilot updates for the Option B preview app (Phase 1).
+# Weekly grouped patch+minor PRs. Auto-merge (see dependabot-auto-merge.yml)
+# only for patch/minor with the smoke check green; majors wait for Rodrigo.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /next-app
+    schedule:
+      interval: weekly
+    groups:
+      patch-and-minor:
+        update-types: [minor, patch]
+    open-pull-requests-limit: 3
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions-patch-and-minor:
+        update-types: [minor, patch]

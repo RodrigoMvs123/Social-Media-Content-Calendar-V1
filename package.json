@@ -50,5 +50,9 @@
     "ts-node-dev": "^2.0.0",
     "typescript": "^5.3.3",
     "vite": "^6.4.6"
+  },
+  "overrides": {
+    "proxy-addr": "2.0.8",
+    "shell-quote": "1.8.4"
   }
 }
